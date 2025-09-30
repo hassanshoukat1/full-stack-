@@ -1,0 +1,108 @@
+<div class="dashboard">
+  <nav class="navbar">
+    <h1>Student Management System</h1>
+    <div class="nav-right">
+      <span>Welcome, {{currentUser?.username}}</span>
+      <button class="btn btn-secondary" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h2>Students</h2>
+      <button class="btn btn-primary" (click)="showAddForm = !showAddForm">
+        {{showAddForm ? 'Cancel' : 'Add Student'}}
+      </button>
+    </div>
+
+    @if (error) {
+      <div class="alert alert-danger">{{error}}</div>
+    }
+
+     Add/Edit Form 
+    @if (showAddForm) {
+      <div class="student-form">
+        <h3>{{editingStudent ? 'Edit Student' : 'Add New Student'}}</h3>
+        <form (ngSubmit)="editingStudent ? updateStudent() : addStudent()">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input 
+              type="text" 
+              id="name"
+              [(ngModel)]="newStudent.name" 
+              name="name"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+              type="email" 
+              id="email"
+              [(ngModel)]="newStudent.email" 
+              name="email"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="course">Course</label>
+            <input 
+              type="text" 
+              id="course"
+              [(ngModel)]="newStudent.course" 
+              name="course"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              {{editingStudent ? 'Update' : 'Add'}} Student
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="resetForm()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    }
+
+     Students List 
+    <div class="students-list">
+      @if (loading) {
+        <div class="loading">Loading students...</div>
+      }
+      
+      @if (!loading && students.length === 0) {
+        <div class="no-students">
+          No students found. Add your first student!
+        </div>
+      }
+
+      @if (!loading && students.length > 0) {
+        <div class="students-grid">
+          @for (student of students; track student.id) {
+            <div class="student-card">
+              <h4>{{student.name}}</h4>
+              <p><strong>Email:</strong> {{student.email}}</p>
+              <p><strong>Course:</strong> {{student.course}}</p>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-primary" (click)="editStudent(student)">
+                  Edit
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="deleteStudent(student.id!)">
+                  Delete
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
